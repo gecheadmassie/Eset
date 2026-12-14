@@ -1,6 +1,6 @@
 // Eset offline support. Change VERSION whenever index.html changes so phones pick up the update.
-const VERSION = 'eset-v5';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './eset-sans-400.woff2', './eset-sans-600.woff2', './eset-sans-800.woff2', './eset-serif-700.woff2'];
+const VERSION = 'eset-v9';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './eset-sans-400.woff2', './eset-sans-600.woff2', './eset-sans-800.woff2', './eset-serif-700.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
