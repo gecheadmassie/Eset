@@ -2,7 +2,15 @@
 <html lang="am">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="እሴት">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>እሴት — Eset</title>
 <meta name="claude:search" content="Eset (እሴት) is an Amharic app for managing iqub rotating-savings groups and edir community mutual-aid associations, with an English toggle. Organizers add members by first and father's name, record and confirm contributions, draw the iqub lot, record edir support and send announcements, and a simulated basic phone shows the USSD menu, SMS and spoken reminders for members without smartphones. Deep green with gold and a woven tibeb border.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +33,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <style>
-header{background:var(--deep);color:#fff}
+header{background:var(--deep);color:#fff;padding-top:env(safe-area-inset-top)}footer{padding-bottom:env(safe-area-inset-bottom)}.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .top{display:flex;align-items:center;gap:14px;padding-block:16px}
 .mark{width:52px;height:52px;flex:none}
 .brand h1{font-size:34px;font-weight:900;color:var(--gold);letter-spacing:.5px}
@@ -36,7 +44,7 @@ header{background:var(--deep);color:#fff}
  <div class="wrap top">
   <svg class="mark" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#0a2c25" stroke="#e8b43a" stroke-width="2"/><g fill="#e8b43a"><circle cx="26" cy="9" r="4.2"/><circle cx="38" cy="14" r="4.2"/><circle cx="43" cy="26" r="4.2"/><circle cx="38" cy="38" r="4.2"/><circle cx="26" cy="43" r="4.2"/><circle cx="14" cy="38" r="4.2"/><circle cx="9" cy="26" r="4.2"/></g><circle cx="14" cy="14" r="4.2" fill="#c8312b"/><path d="M26 18l7 8-7 8-7-8z" fill="#fff"/></svg>
   <div class="brand"><h1 id="brand">እሴት</h1><p id="todayLine"></p></div>
-  <div class="hbs"><button class="hb" id="helpBtn">?</button><button class="hb" id="langBtn">English</button></div>
+  <div class="hbs"><button class="hb" id="instBtn" hidden style="background:var(--gold);color:#1b1505;border-color:var(--gold)"></button><button class="hb" id="helpBtn">?</button><button class="hb" id="langBtn">English</button></div>
  </div>
  <div class="tibeb"></div>
 </header>
@@ -243,7 +251,7 @@ vI:'Hello {name}. This is a reminder from {g}. Your round {r} contribution is {a
 months:['Meskerem','Tikimt','Hidar','Tahsas','Tir','Yekatit','Megabit','Miyazya','Ginbot','Sene','Hamle','Nehase','Pagume'],
 dfmt:(d,m,y,g)=>`${m} ${d}, ${y} E.C. (${g})`,mfmt:(m,y)=>`${m} ${y} E.C.`}
 };
-Object.assign(T.am,{helpShort:'መመሪያ',howBtn:'እንዴት ይሠራል?',copy:'© 2026 ጌታቸው አምባዬ · እሴት። መብቱ በሕግ የተጠበቀ ነው።',undo:'መልስ',undone:'ለውጡ ተመልሷል።',
+Object.assign(T.am,{install:'⤓ ጫን',installed:'እሴት ተጭኗል! ከመነሻ ገጽዎ ይክፈቱት።',iosT:'እሴትን በiPhone ላይ ይጫኑ',iosS:['ይህን ገጽ በSafari ይክፈቱ (በሌላ መተግበሪያ ውስጥ ከሆኑ በSafari ይክፈቱት)።','የ"Share" ቁልፍን (ቀስት ያለበት ሳጥን) ይጫኑ — በአዲስ iOS መጀመሪያ "⋯" ከዚያ "Share"።','ወደ ታች ይሂዱና "Add to Home Screen" ይጫኑ።','"Add" ይጫኑ — የእሴት ምልክት በመነሻ ገጽዎ ላይ ይታያል።'],iosNote:'ማስታወሻ፦ በSafari ውስጥ ያስገቡት መረጃ ወደ ተጫነው መተግበሪያ በራሱ አይሻገርም። መጀመሪያ እዚህ "ምትኬ ቅዳ" ይጫኑ፤ ከዚያ በመተግበሪያው ውስጥ "ከምትኬ መልስ" ተጠቅመው ይለጥፉ።',helpShort:'መመሪያ',howBtn:'እንዴት ይሠራል?',copy:'© 2026 ጌታቸው አምባዬ · እሴት። መብቱ በሕግ የተጠበቀ ነው።',undo:'መልስ',undone:'ለውጡ ተመልሷል።',
 safeT:'መረጃዎን ይጠብቁ',bkT:'ምትኬ (Backup)',backupBtn:'ምትኬ አውርድ',copyBtn:'ምትኬ ቅዳ',restoreBtn:'ከምትኬ መልስ',lastBk:'የመጨረሻ ምትኬ: {d}',noBk:'እስካሁን ምትኬ አልተወሰደም — በሳምንት አንድ ጊዜ ይውሰዱ።',bkOld:'ከ7 ቀን በላይ ሆኗል፤ አዲስ ምትኬ ይውሰዱ።',
 bkDone:'ምትኬው ወርዷል። ፋይሉን በአስተማማኝ ቦታ ያስቀምጡ (ለምሳሌ በኢሜይል ወይም በGoogle Drive)።',bkCopied:'ምትኬው ተቀድቷል። ለራስዎ በመልዕክት ወይም በኢሜይል ይላኩት።',bkFail:'ማውረድ አልተቻለም፤ "ምትኬ ቅዳ"ን ይጠቀሙ።',bkManual:'ጽሑፉን በሙሉ መርጠው ይቅዱና ለራስዎ ይላኩት።',
 rsT:'ከምትኬ መልስ',rsP:'የምትኬ ፋይሉን ይምረጡ ወይም የተቀዳውን ጽሑፍ ይለጥፉ። አሁን ያለው መረጃ በምትኬው ይተካል (ከፈለጉ "መልስ" በመጫን መመለስ ይችላሉ)።',rsFile:'የምትኬ ፋይል',rsPaste:'ወይም የተቀዳውን ጽሑፍ እዚህ ይለጥፉ',rsBad:'ይህ ትክክለኛ የእሴት ምትኬ አይደለም።',rsDone:'መረጃው ከምትኬ ተመልሷል።',
@@ -252,7 +260,7 @@ pinT:'የሰብሳቢ PIN',pinP:'PIN ካስቀመጡ ዕጣ ማውጣት፣ አ�
 logT:'የለውጥ መዝገብ',logP:'በዚህ ቡድን ላይ የተደረገ እያንዳንዱ ለውጥ ከነቀኑ ይመዘገባል፤ ሊሰረዝ አይችልም።',
 lCreate:'ቡድኑ ተፈጠረ',lAdd:'አባል ተጨመረ: {n}',lRm:'አባል ተወገደ: {n}',lPay:'ክፍያ ተረጋገጠ: {n}',lUnpay:'የክፍያ ማረጋገጫ ተሰረዘ: {n}',lRep:'{n} በቀላል ስልክ መክፈላቸውን አሳወቁ',lDraw:'{r}ኛ ዙር ዕጣ ወጣ: {n}',lSet:'ማስተካከያ ተቀይሯል',lSup:'ድጋፍ ተመዘገበ: {n} — {a} ብር',lPost:'ማስታወቂያ ተልኳል',lMonth:'ወር ተዘግቷል: {m}',lCycle:'አዲስ ዙር እቁብ ተጀመረ',lRemind:'አስታዋሽ ለ{c} አባላት ተልኳል',lUndo:'ለውጥ ተመልሷል: {x}',lRestore:'ከተሰረዙ ቡድኖች ተመልሷል',
 drawLocked:'የወጣ ዕጣ መመለስ አይቻልም — ይህ ለሁሉም ፍትሐዊ እንዲሆን ነው።'});
-Object.assign(T.en,{helpShort:'Guide',howBtn:'How it works',copy:'© 2026 Getachew Ambaye · Eset (እሴት). All rights reserved.',undo:'Undo',undone:'Change undone.',
+Object.assign(T.en,{install:'⤓ Install',installed:'Eset installed! Open it from your home screen.',iosT:'Install Eset on iPhone',iosS:['Open this page in Safari (if you’re inside another app, open it in Safari).','Tap the Share button (a square with an arrow) — on newer iOS tap "⋯" first, then "Share".','Scroll down and tap "Add to Home Screen".','Tap "Add" — the Eset icon appears on your home screen.'],iosNote:'Note: records entered in Safari don’t carry over to the installed app automatically. Tap "Copy backup" here first, then use "Restore from backup" inside the app and paste.',helpShort:'Guide',howBtn:'How it works',copy:'© 2026 Getachew Ambaye · Eset (እሴት). All rights reserved.',undo:'Undo',undone:'Change undone.',
 safeT:'Keep your records safe',bkT:'Backup',backupBtn:'Download backup',copyBtn:'Copy backup',restoreBtn:'Restore from backup',lastBk:'Last backup: {d}',noBk:'No backup yet — take one every week.',bkOld:'over 7 days ago; take a new one.',
 bkDone:'Backup downloaded. Keep the file somewhere safe (e.g. email or Google Drive).',bkCopied:'Backup copied. Send it to yourself by message or email.',bkFail:'Download blocked here; use "Copy backup".',bkManual:'Select all the text, copy it and send it to yourself.',
 rsT:'Restore from backup',rsP:'Choose the backup file or paste the copied text. Current records will be replaced (you can Undo).',rsFile:'Backup file',rsPaste:'Or paste the copied text here',rsBad:'This is not a valid Eset backup.',rsDone:'Records restored from backup.',
@@ -588,10 +596,19 @@ $('app').addEventListener('submit',e=>{if(e.target.id!=='addF')return;e.preventD
  const first=f.first.value.trim(),last=f.last.value.trim(),phone=f.phone.value.trim();if(!first||!last||!phone)return;
  act(g,'lAdd',{n:first+' '+last},()=>g.members.push({id:'m'+Date.now(),first,last,phone}));const nf=document.querySelector('#addF [name=first]');if(nf)nf.focus()});
 $('helpBtn').onclick=()=>go('help');
+/* ---------- install (PWA) ---------- */
+let deferred=null,swOk=false;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;render()});
+window.addEventListener('appinstalled',()=>{deferred=null;render();toast(t('installed'))});
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(()=>{swOk=true;render()}).catch(()=>{})}catch(e){}
+$('instBtn').onclick=()=>{if(deferred){deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;render()});return}
+ sheet(`<h2>${t('iosT')}</h2><ol style="padding-inline-start:22px;margin:0">${T[L].iosS.map(x=>`<li style="margin:8px 0">${esc(x)}</li>`).join('')}</ol><p class="note">${t('iosNote')}</p><div class="acts" style="justify-content:flex-end"><button class="btn" data-close>${t('ok')}</button></div>`)};
 
 function render(){
  document.documentElement.lang=L==='am'?'am':'en';
- $('brand').textContent=t('brand');$('langBtn').textContent=t('lang');$('helpBtn').textContent='? '+t('helpShort');$('copy').textContent=t('copy');
+ $('brand').textContent=t('brand');$('langBtn').textContent=t('lang');$('helpBtn').textContent='? '+t('helpShort');$('instBtn').textContent=t('install');$('instBtn').hidden=standalone()||!(deferred||(isIOS&&swOk));$('copy').textContent=t('copy');
  $('todayLine').textContent=t('tag')+' · '+t('today')+': '+ethDate(today());
  if(cur==='help')return renderHelp();
  if(cur&&!G())cur=null;
