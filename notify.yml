@@ -1,0 +1,47 @@
+name: Send reminders
+
+on:
+  schedule:
+    - cron: "5 * * * *"   # every hour at :05 (GitHub may start it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      test_slot:
+        description: "Test now: send to everyone as time 0-5 (0=9AM, 1=11AM, 2=1PM, 3=3PM, 4=6PM, 5=9PM). Leave empty for a normal run."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reminders
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+      - run: node send-notifications.js
+        env:
+          WORKER_URL: ${{ secrets.WORKER_URL }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          CONTACT: ${{ secrets.CONTACT }}
+          FORCE_SLOT: ${{ github.event.inputs.test_slot }}
+      # GitHub pauses hourly schedules in public repos after 60 days without activity.
+      # This writes the month into .keepalive, so one small commit happens each month.
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        run: |
+          date -u +%Y-%m > .keepalive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add .keepalive
+          git diff --cached --quiet || (git commit -m "Monthly keepalive" && git push)
